@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "CourseWeb Deadline Tracker",
+  "version": "2.0.0",
+  "description": "Track deadlines & submissions for your SLIIT modules on CourseWeb",
+  "permissions": ["storage", "notifications", "alarms", "tabs", "scripting"],
+  "host_permissions": ["https://courseweb.sliit.lk/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Deadline Tracker",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://courseweb.sliit.lk/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadline Tracker</title>
+  <link rel="stylesheet" href="popup-style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-left">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </div>
+      <div>
+        <div class="header-title">Deadline Tracker</div>
+        <div class="header-sub">SLIIT CourseWeb</div>
+      </div>
+    </div>
+    <button class="settings-btn" id="settingsToggle" title="Manage modules">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-pill stat-urgent">
+      <span class="stat-num" id="urgentCount">0</span>
+      <span class="stat-lbl">Urgent</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-pill stat-week">
+      <span class="stat-num" id="weekCount">0</span>
+      <span class="stat-lbl">This Week</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-pill stat-done">
+      <span class="stat-num" id="doneCount">0</span>
+      <span class="stat-lbl">Done</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-pill stat-total">
+      <span class="stat-num" id="totalCount">0</span>
+      <span class="stat-lbl">Total</span>
+    </div>
+  </div>
+
+  <!-- Main View: Deadlines -->
+  <div id="mainView">
+    <!-- Filter + Actions -->
+    <div class="toolbar">
+      <div class="filter-tabs">
+        <button class="ftab active" data-f="all">All</button>
+        <button class="ftab" data-f="pending">Pending</button>
+        <button class="ftab" data-f="done">Done</button>
+      </div>
+      <button class="add-btn" id="openAddModal" title="Add deadline manually">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add
+      </button>
+    </div>
+
+    <!-- Deadline List -->
+    <div class="deadline-list" id="deadlineList"></div>
+
+    <!-- Footer actions -->
+    <div class="app-footer">
+      <button class="footer-action" id="checkNowBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        Check Now
+      </button>
+      <button class="footer-action footer-danger" id="clearAllBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        Clear All
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings View: Module Selection -->
+  <div id="settingsView" class="hidden">
+    <div class="settings-header">
+      <h2>My Modules</h2>
+      <p>Select which modules to track deadlines for</p>
+    </div>
+    <div class="module-list" id="moduleList">
+      <div class="module-loading">
+        <div class="spinner"></div>
+        Open a CourseWeb page and come back to detect modules
+      </div>
+    </div>
+    <div class="settings-footer">
+      <button class="btn-save-modules" id="saveModulesBtn">Save Selection</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Add Deadline Modal -->
+<div class="modal-overlay hidden" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span>Add Deadline</span>
+      <button class="modal-x" id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <label>Task / Assignment <span class="req">*</span>
+        <input id="taskInput" type="text" placeholder="e.g., Lab Report – Week 5" />
+      </label>
+      <label>Module <span class="req">*</span>
+        <input id="moduleInput" type="text" placeholder="e.g., SE3040 – App Frameworks" />
+      </label>
+      <label>Due Date <span class="req">*</span>
+        <input id="dateInput" type="date" />
+      </label>
+      <label>Module URL (optional)
+        <input id="urlInput" type="url" placeholder="https://courseweb.sliit.lk/..." />
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="cancelBtn">Cancel</button>
+      <button class="btn-save" id="saveBtn">Save Deadline</button>
+    </div>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
